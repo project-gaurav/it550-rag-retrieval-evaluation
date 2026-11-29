@@ -1,0 +1,224 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{booktabs,graphicx,amsmath}
+\usetheme{default}\usecolortheme{default}
+\definecolor{navy}{HTML}{12355B}
+\setbeamercolor{frametitle}{fg=navy}\setbeamercolor{title}{fg=navy}\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=navy}\setbeamercolor{itemize subitem}{fg=navy}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{4pt}}
+\setbeamerfont{itemize/enumerate body}{size=\large}
+\setbeamerfont{note page}{size=\footnotesize}
+\setbeamercolor{note page}{bg=white,fg=black}
+\setbeamercolor{note title}{bg=white}
+\setbeamertemplate{note page}{\insertslideintonotes{0.3}\vskip0.6em\insertnote\vfill}
+\ifdefined\withnotes\setbeameroption{show notes}\fi
+\title{Evaluation of Retrieval Methods\\for Retrieval-Augmented Generation (RAG)}
+\subtitle{BM25 vs Dense vs Hybrid Fusion on a BEIR Natural Questions subset}
+\author{Gaurav Meena (202303027) \and Jaspreet Singh (202303014)}
+\institute{IT550 Information Retrieval\\Dhirubhai Ambani University\\[2pt]Guide: Dr. Sandip Modha, Assistant Professor}
+\date{}
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+\note{
+Good morning, Sir. Our project is called Evaluation of Retrieval Methods for RAG. We compared three ways to find passages: BM25, dense retrieval, and hybrid fusion. We tested them on a part of the Natural Questions data set from BEIR.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} What does RAG mean?\\ \textbf{A:} Retrieval-Augmented Generation. A language model answers using passages that a retriever finds first.
+}
+\begin{frame}{Outline}
+\begin{enumerate}
+\item Motivation and problem
+\item Data and methods
+\item Results
+\item Discussion, limits and future work
+\item Conclusion
+\end{enumerate}
+\end{frame}
+\note{This is the plan of the talk. First why the problem matters, then data and methods, then the results, then limits and future work, and last the conclusion.}
+\begin{frame}[t]{Why this problem matters}
+\begin{itemize}
+\item RAG answers use passages from a retriever
+\item Wrong passage = wrong answer
+\item BM25 matches exact words (fast, but vocabulary mismatch)
+\item Dense matches meaning (needs a neural model)
+\item Hybrid mixes both. Is it always better?
+\end{itemize}
+\end{frame}
+\note{
+In RAG, a language model answers using passages found by a retriever. If the retriever misses the right passage, the answer is likely wrong. BM25 matches exact words. It is fast, but it fails when the question and the passage use different words. Dense retrieval matches meaning, but it needs a neural model. Hybrid methods mix both. We wanted to check if hybrid is really better.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} What is vocabulary mismatch?\\ \textbf{A:} The query and the passage use different words for the same idea, so exact word matching misses it.
+}
+\begin{frame}[t]{Our research question}
+\begin{enumerate}
+\item On a fixed NQ subset, how do BM25, dense and hybrid compare in quality and speed?
+\item How much do fusion settings matter?
+\item Is the difference real or just luck?
+\end{enumerate}
+\end{frame}
+\note{
+Our question has three parts. First, how do the three methods compare in quality and speed? Second, how much do the fusion settings matter? Third, are the differences real, or just luck? For the third part we used a statistical test called a paired bootstrap.
+}
+\begin{frame}[t]{Data: a fixed NQ subset}
+\begin{itemize}
+\item BEIR Natural Questions, test split
+\item Full corpus: 2,681,468 passages
+\item Our subset: 500 queries, 30,597 passages
+\item 500 random queries + their relevant passages + 30,000 random others
+\item Seed 42 so anyone can rebuild it
+\item About 1.19 relevant passages per query
+\end{itemize}
+\end{frame}
+\note{
+The full data set has about 2.7 million passages. That is too big for a free CPU-only Colab. So we made a fixed subset with seed 42. It has 500 random queries, all their relevant passages, and 30,000 random other passages. In total this is 30,597 passages. On average each query has about 1.19 relevant passages.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} Why only a subset?\\ \textbf{A:} We only had a free CPU runtime. The full corpus would take far too long to encode.
+
+\textbf{Q:} Is the subset a problem?\\ \textbf{A:} It has fewer distractor passages, so scores are higher than they would be on the full corpus. We say this clearly in the limits.
+}
+\begin{frame}[t]{The three retrievers}
+\begin{itemize}
+\item BM25: rank-bm25, k1 = 1.5, b = 0.75
+\item Dense: all-MiniLM-L6-v2, 384-d, cosine similarity
+\item Hybrid RRF: score = sum of w / (k + rank), k = 60
+\item Top-100 list from BM25 and from dense are fused
+\end{itemize}
+\vspace{4pt}
+\[\mathrm{score}(d)=\sum_i \frac{w_i}{k+\mathrm{rank}_i(d)}\]
+\end{frame}
+\note{
+BM25 scores a passage by the query words it contains. We used the rank-bm25 package with the default settings. Dense retrieval turns the query and every passage into a vector using the MiniLM model, and ranks by cosine similarity. Hybrid uses Reciprocal Rank Fusion. It looks only at the rank of a passage in each list, not at the scores.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} Why RRF?\\ \textbf{A:} It only needs ranks, so we do not have to scale BM25 scores and cosine scores to the same range.
+
+\textbf{Q:} What is k in RRF?\\ \textbf{A:} A constant. A small k gives more weight to the top ranks. We tried 1, 10, 30, 60 and 100.
+}
+\begin{frame}[t]{Fusion variants and metrics}
+\begin{itemize}
+\item RRF with k = 1, 10, 30, 60, 100
+\item Weighted RRF: dense weight 0.25 to 4
+\item Score fusion: alpha x dense + (1 - alpha) x BM25
+\item Metrics: P@5, Recall@10, F1@10, MRR@10, nDCG@10, MAP@100, latency
+\item Paired bootstrap, 10,000 resamples, 95\% interval
+\item Two-fold check for alpha; BM25 k1, b sweep; query types
+\end{itemize}
+\end{frame}
+\note{
+Besides plain RRF, we tried three more things. We changed k in RRF. We gave the dense list more or less weight. And we tried score fusion, where we scale both scores to zero to one and mix them with a number alpha. We measured P at 5, Recall at 10, F1 at 10, MRR at 10, nDCG at 10, MAP at 100, and time per query. To test if a difference is real, we used a paired bootstrap on the nDCG of each query. To avoid tuning on the test queries, we picked alpha on one half of the queries and scored it on the other half. We also changed BM25 k1 and b, and grouped queries by their first word.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} What is nDCG?\\ \textbf{A:} A rank metric. A relevant passage near the top gives more credit than one lower down. We use binary relevance.
+
+\textbf{Q:} What is a paired bootstrap?\\ \textbf{A:} We resample the queries many times and see how much the difference between two methods changes. If the 95\% interval does not include zero, the difference is unlikely to be luck.
+
+\textbf{Q:} What is F1@10 and MAP?\\ \textbf{A:} F1 is the harmonic mean of precision and recall at 10. MAP is the mean over queries of average precision, here over the top 100.
+}
+\begin{frame}[t]{Result 1: dense beats BM25}
+\begin{columns}[T]\begin{column}{0.48\textwidth}
+\begin{itemize}
+\item nDCG@10: BM25 0.767, Dense 0.922, RRF 0.868
+\item MAP@100: BM25 0.729, Dense 0.900, RRF 0.839
+\item Gain over BM25: +0.155 (95\% CI 0.125 to 0.185)
+\item Dense won 173 queries, BM25 won 43, 284 ties
+\end{itemize}
+\end{column}\begin{column}{0.5\textwidth}
+\centering\includegraphics[width=\linewidth]{fig_metrics.pdf}
+\end{column}\end{columns}
+\end{frame}
+\note{
+This is our main result. Dense retrieval is better than BM25 on every metric. The nDCG at 10 is 0.922 for dense and 0.767 for BM25. The gain is 0.155, and the 95 percent interval is 0.125 to 0.185, so it does not include zero. Per query, dense won 173 times and BM25 won 43 times. The MAP at 100 tells the same story: 0.900 for dense and 0.729 for BM25. The P at 5 values look small because each query has only about 1.2 relevant passages.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} Why is P@5 so low?\\ \textbf{A:} With about one relevant passage per query, P@5 cannot be higher than about 0.24.
+}
+\begin{frame}[t]{Result 2: plain RRF did not beat dense}
+\begin{itemize}
+\item RRF (k = 60) is better than BM25 (+0.101) but worse than dense (-0.054)
+\item Dense won 100 queries, RRF won 55, 345 ties
+\item Smaller k helps: 0.903 at k = 1
+\item More weight on dense helps: 0.915 at w = 4
+\item Score fusion alpha = 0.7: 0.936 (picked on the same queries)
+\item Held-out halves: 0.931 vs dense 0.922 (+0.009, CI 0.0002 to 0.018)
+\end{itemize}
+\end{frame}
+\note{
+Plain RRF was better than BM25 but worse than dense. It lost by 0.054, and the interval does not include zero. With equal weights, the weaker BM25 list pulls the result down. When we gave the dense list more weight, the score went up. Score fusion was best at alpha 0.7, with 0.936. But we picked alpha on the same queries we report, so this number is optimistic. So we ran a fair check: pick alpha on one half of the queries and score it on the other half. The held-out score was 0.931, against 0.922 for dense. The gain is only 0.009, and its interval just excludes zero.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} So is hybrid useless?\\ \textbf{A:} No. On this data, equal-weight hybrid did not help. Hybrid helped only when it favoured the dense ranking, and the gain over dense alone was small, about 0.01 nDCG on held-out queries, with an interval that only just excludes zero.
+}
+\begin{frame}[t]{Result 2: effect of fusion settings}
+\centering\includegraphics[width=0.95\textwidth]{fig_fusion.pdf}
+\\[4pt]{\small nDCG@10 for each setting. Dashed line: BM25. Dotted line: dense.}
+\end{frame}
+\note{
+This figure shows the three fusion experiments. In the left graph, a smaller k in RRF gives a better score. In the middle graph, giving more weight to the dense list improves the score. In the right graph, score fusion peaks at alpha 0.7, with 0.936. Remember that we picked alpha on the same queries, so this top value is optimistic. The held-out check gave 0.931.
+}
+\begin{frame}[t]{Query type, BM25 settings and speed}
+\begin{itemize}
+\item BM25 is weakest on how (0.661) and which (0.682) questions
+\item Dense is best in every query-type group
+\item BM25 k1, b: nDCG 0.751 to 0.774, still far below dense
+\item Dense 19.4 ms per query, BM25 112.5, RRF 131.9
+\item Encoding 30,597 passages: about 24 min on free CPU
+\end{itemize}
+\begin{center}\footnotesize\begin{tabular}{lcccccc}\toprule Method & P@5 & R@10 & F1@10 & MRR & nDCG & MAP\\\midrule BM25 & 0.194 & 0.876 & 0.183 & 0.742 & 0.767 & 0.729\\ Dense & 0.230 & 0.980 & 0.207 & 0.907 & 0.922 & 0.900\\ RRF (k=60) & 0.219 & 0.950 & 0.200 & 0.849 & 0.868 & 0.839\\\bottomrule\end{tabular}\end{center}
+\end{frame}
+\note{
+We grouped the queries by their first word. Dense was best in every group. BM25 was weakest on how and which questions, where the answer often uses other words. The how and which groups are small, 23 and 12 queries, so this is only a hint. We also changed the BM25 settings k1 and b. The score stayed between 0.751 and 0.774, so the gap to dense is not caused by untuned BM25. For speed, in the final run dense search took 19.4 milliseconds per query, BM25 took 112.5 and hybrid took 131.9. An earlier run gave different times but the same order. The speeds depend on our machine and on the pure Python BM25 package.
+}
+\begin{frame}[t]{Discussion and limits}
+\begin{itemize}
+\item Dense helps when the question and passage use different words
+\item Subset is small, so scores are higher than on the full corpus
+\item MiniLM may have seen NQ-like data (not checked)
+\item Only about 1 judged relevant passage per query
+\item One dataset, one model, one subset, CPU timings
+\item BM25 k1, b varied (little change); fusion weight checked on held-out halves
+\end{itemize}
+\end{frame}
+\note{
+Why did dense do so well? Natural Questions are written as normal questions, and the answer passage often uses different words. That is the case where dense methods help. But we must be careful. Our subset is small, so all scores are higher than on the full corpus. The MiniLM model may have seen data like NQ in training. We did not check this. NQ also has incomplete judgments, so a correct passage that was not judged counts as wrong.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} What is your biggest weakness?\\ \textbf{A:} We used one data set, one dense model and one random subset. The best fusion weight was picked on queries from the same subset, although a two-fold held-out check gave a similar small gain.
+}
+\begin{frame}[t]{Future research scope}
+\begin{itemize}
+\item Run on the full 2.68M corpus and other BEIR data sets
+\item Learn fusion weights from data
+\item Choose the retriever per query (routing)
+\item Try stronger dense models and re-rankers
+\item Measure real RAG answer quality with a language model
+\end{itemize}
+\end{frame}
+\note{
+There are five ways to continue. First, run on the full corpus and on other BEIR data sets. Second, learn the fusion weights from data. Third, choose the retriever for each query, using features such as query length or how much the two lists agree. Fourth, try stronger dense models and re-rankers. Fifth, measure the final RAG answer quality with a language model, not only retrieval metrics.
+}
+\begin{frame}[t]{Conclusion}
+\begin{itemize}
+\item Dense clearly beat BM25 on our NQ subset
+\item Equal-weight RRF fell between them
+\item Hybrid helped only when it favoured dense, and the gain was small (about +0.01 on held-out halves)
+\item Hybrid is not automatically better: tune it and test it
+\item Reproducible with seed 42
+\end{itemize}
+\end{frame}
+\note{
+To finish. On our subset, dense retrieval clearly beat BM25, and changing the BM25 settings did not close the gap. Equal-weight RRF fell in between. Hybrid helped only when it favoured the dense ranking, and that gain was small, about 0.01 on held-out queries. So hybrid is not automatically better. Its settings must be tuned on separate queries and checked with a significance test. Everything can be rebuilt with seed 42. Thank you, Sir. We are happy to take questions.
+
+\medskip\textbf{If Sir asks:}\\
+\textbf{Q:} Where is the code?\\ \textbf{A:} In the notebook IT550\_RAG\_project.ipynb and rag\_utils.py. The results table is in IT550\_results.csv.
+}
+\begin{frame}[plain]
+\centering\vfill{\Huge\color{navy}Thank you}\\[8pt]{\large Questions?}\vfill
+\end{frame}
+\note{Thank you, Sir. We are happy to take your questions. Code, notebook and the results table are in the submission folder.}
+\end{document}
