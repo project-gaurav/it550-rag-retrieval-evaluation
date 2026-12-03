@@ -1,0 +1,5 @@
+\textbf{Why did dense retrieval do well?} NQ questions are written in natural language, and the passage that answers them often uses other words. This is the vocabulary-mismatch case where meaning-based matching helps. Table~\ref{tab:examples} lists the first queries where each method ranked the relevant passage higher. BM25 still won on some queries; in those, both methods usually found the passage near the top.
+
+\textbf{Why did equal-weight RRF lose to dense?} RRF only sees ranks. When the two lists disagree, a BM25 rank of 1 counts as much as a dense rank of 1, even though dense is right more often here. Moving weight towards dense (weighted RRF and score fusion) is the natural fix, and the fusion table shows how far it goes.
+
+\textbf{Link to the course.} The experiments use BM25 and probabilistic ranking, vector-space and semantic matching, the vocabulary-mismatch problem behind query expansion and relevance feedback, the Cranfield evaluation method with P, R, F, MAP, MRR and nDCG, and significance testing of system differences.

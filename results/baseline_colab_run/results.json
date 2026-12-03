@@ -1,0 +1,405 @@
+{
+ "table": {
+  "BM25": {
+   "P@5": 0.1936,
+   "R@10": 0.8763,
+   "F1@10": 0.1831,
+   "MRR@10": 0.7423,
+   "nDCG@10": 0.767,
+   "MAP@100": 0.7286,
+   "latency_ms": 112.5
+  },
+  "Dense": {
+   "P@5": 0.2296,
+   "R@10": 0.98,
+   "F1@10": 0.2068,
+   "MRR@10": 0.9067,
+   "nDCG@10": 0.9217,
+   "MAP@100": 0.8999,
+   "latency_ms": 19.39
+  },
+  "RRF(k=1)": {
+   "P@5": 0.2296,
+   "R@10": 0.981,
+   "F1@10": 0.2071,
+   "MRR@10": 0.8821,
+   "nDCG@10": 0.9029,
+   "MAP@100": 0.873,
+   "latency_ms": null
+  },
+  "RRF(k=10)": {
+   "P@5": 0.2244,
+   "R@10": 0.977,
+   "F1@10": 0.2064,
+   "MRR@10": 0.8614,
+   "nDCG@10": 0.885,
+   "MAP@100": 0.851,
+   "latency_ms": null
+  },
+  "RRF(k=30)": {
+   "P@5": 0.2224,
+   "R@10": 0.961,
+   "F1@10": 0.2026,
+   "MRR@10": 0.8553,
+   "nDCG@10": 0.8754,
+   "MAP@100": 0.8447,
+   "latency_ms": null
+  },
+  "RRF(k=60)": {
+   "P@5": 0.2192,
+   "R@10": 0.9503,
+   "F1@10": 0.1998,
+   "MRR@10": 0.8492,
+   "nDCG@10": 0.8678,
+   "MAP@100": 0.8385,
+   "latency_ms": 131.94
+  },
+  "RRF(k=100)": {
+   "P@5": 0.2188,
+   "R@10": 0.9483,
+   "F1@10": 0.1995,
+   "MRR@10": 0.8483,
+   "nDCG@10": 0.8666,
+   "MAP@100": 0.8375,
+   "latency_ms": null
+  },
+  "wRRF(w=0.25)": {
+   "P@5": 0.2084,
+   "R@10": 0.9127,
+   "F1@10": 0.1915,
+   "MRR@10": 0.8052,
+   "nDCG@10": 0.8243,
+   "MAP@100": 0.7912,
+   "latency_ms": null
+  },
+  "wRRF(w=0.5)": {
+   "P@5": 0.2144,
+   "R@10": 0.9317,
+   "F1@10": 0.1957,
+   "MRR@10": 0.8324,
+   "nDCG@10": 0.8509,
+   "MAP@100": 0.8212,
+   "latency_ms": null
+  },
+  "wRRF(w=1)": {
+   "P@5": 0.2192,
+   "R@10": 0.9503,
+   "F1@10": 0.1998,
+   "MRR@10": 0.8492,
+   "nDCG@10": 0.8678,
+   "MAP@100": 0.8385,
+   "latency_ms": null
+  },
+  "wRRF(w=2)": {
+   "P@5": 0.2228,
+   "R@10": 0.969,
+   "F1@10": 0.2043,
+   "MRR@10": 0.8834,
+   "nDCG@10": 0.8988,
+   "MAP@100": 0.8734,
+   "latency_ms": null
+  },
+  "wRRF(w=4)": {
+   "P@5": 0.2264,
+   "R@10": 0.985,
+   "F1@10": 0.2078,
+   "MRR@10": 0.8993,
+   "nDCG@10": 0.9154,
+   "MAP@100": 0.8888,
+   "latency_ms": null
+  },
+  "Score(a=0.0)": {
+   "P@5": 0.1936,
+   "R@10": 0.8763,
+   "F1@10": 0.1831,
+   "MRR@10": 0.7423,
+   "nDCG@10": 0.767,
+   "MAP@100": 0.7286,
+   "latency_ms": null
+  },
+  "Score(a=0.1)": {
+   "P@5": 0.2012,
+   "R@10": 0.8873,
+   "F1@10": 0.1856,
+   "MRR@10": 0.7664,
+   "nDCG@10": 0.7887,
+   "MAP@100": 0.7549,
+   "latency_ms": null
+  },
+  "Score(a=0.2)": {
+   "P@5": 0.2072,
+   "R@10": 0.908,
+   "F1@10": 0.1908,
+   "MRR@10": 0.7892,
+   "nDCG@10": 0.8127,
+   "MAP@100": 0.7801,
+   "latency_ms": null
+  },
+  "Score(a=0.3)": {
+   "P@5": 0.2124,
+   "R@10": 0.9337,
+   "F1@10": 0.1961,
+   "MRR@10": 0.8278,
+   "nDCG@10": 0.8481,
+   "MAP@100": 0.819,
+   "latency_ms": null
+  },
+  "Score(a=0.4)": {
+   "P@5": 0.218,
+   "R@10": 0.9632,
+   "F1@10": 0.2027,
+   "MRR@10": 0.8563,
+   "nDCG@10": 0.8772,
+   "MAP@100": 0.847,
+   "latency_ms": null
+  },
+  "Score(a=0.5)": {
+   "P@5": 0.2268,
+   "R@10": 0.9763,
+   "F1@10": 0.2058,
+   "MRR@10": 0.8889,
+   "nDCG@10": 0.906,
+   "MAP@100": 0.8799,
+   "latency_ms": null
+  },
+  "Score(a=0.6)": {
+   "P@5": 0.2304,
+   "R@10": 0.981,
+   "F1@10": 0.2071,
+   "MRR@10": 0.9125,
+   "nDCG@10": 0.9258,
+   "MAP@100": 0.9046,
+   "latency_ms": null
+  },
+  "Score(a=0.7)": {
+   "P@5": 0.2324,
+   "R@10": 0.988,
+   "F1@10": 0.2085,
+   "MRR@10": 0.9236,
+   "nDCG@10": 0.9361,
+   "MAP@100": 0.916,
+   "latency_ms": null
+  },
+  "Score(a=0.8)": {
+   "P@5": 0.2316,
+   "R@10": 0.987,
+   "F1@10": 0.2082,
+   "MRR@10": 0.9183,
+   "nDCG@10": 0.9319,
+   "MAP@100": 0.9108,
+   "latency_ms": null
+  },
+  "Score(a=0.9)": {
+   "P@5": 0.2304,
+   "R@10": 0.983,
+   "F1@10": 0.2075,
+   "MRR@10": 0.9123,
+   "nDCG@10": 0.9268,
+   "MAP@100": 0.9057,
+   "latency_ms": null
+  },
+  "Score(a=1.0)": {
+   "P@5": 0.2296,
+   "R@10": 0.98,
+   "F1@10": 0.2068,
+   "MRR@10": 0.9067,
+   "nDCG@10": 0.9217,
+   "MAP@100": 0.8999,
+   "latency_ms": null
+  }
+ },
+ "boot": {
+  "BM25->Dense": [
+   0.1546,
+   0.1246,
+   0.1851
+  ],
+  "BM25->RRF60": [
+   0.1007,
+   0.0834,
+   0.1189
+  ],
+  "Dense->RRF60": [
+   -0.0539,
+   -0.0755,
+   -0.0323
+  ],
+  "Dense->Score0.8": [
+   0.0102,
+   0.0025,
+   0.0182
+  ],
+  "Dense->Score0.7": [
+   0.0144,
+   0.0038,
+   0.0253
+  ]
+ },
+ "win_loss": {
+  "BM25_vs_Dense": {
+   "A_wins": 43,
+   "B_wins": 173,
+   "ties": 284
+  },
+  "Dense_vs_RRF60": {
+   "A_wins": 100,
+   "B_wins": 55,
+   "ties": 345
+  },
+  "Dense_vs_Score0.8": {
+   "A_wins": 21,
+   "B_wins": 44,
+   "ties": 435
+  }
+ },
+ "cv_alpha": {
+  "chosen_alphas": [
+   0.8,
+   0.7
+  ],
+  "heldout_nDCG@10": 0.9308,
+  "dense_nDCG@10": 0.9217,
+  "boot_dense_to_heldout": [
+   0.0091,
+   0.0002,
+   0.0182
+  ]
+ },
+ "groups": {
+  "who": {
+   "n": 152,
+   "BM25": 0.7439,
+   "Dense": 0.9007,
+   "RRF(k=60)": 0.8509
+  },
+  "when": {
+   "n": 89,
+   "BM25": 0.7335,
+   "Dense": 0.9404,
+   "RRF(k=60)": 0.8366
+  },
+  "other": {
+   "n": 80,
+   "BM25": 0.8562,
+   "Dense": 0.9308,
+   "RRF(k=60)": 0.9295
+  },
+  "what": {
+   "n": 76,
+   "BM25": 0.7953,
+   "Dense": 0.9113,
+   "RRF(k=60)": 0.8861
+  },
+  "where": {
+   "n": 68,
+   "BM25": 0.7771,
+   "Dense": 0.9454,
+   "RRF(k=60)": 0.9118
+  },
+  "how": {
+   "n": 23,
+   "BM25": 0.6607,
+   "Dense": 0.9549,
+   "RRF(k=60)": 0.7813
+  },
+  "which": {
+   "n": 12,
+   "BM25": 0.6818,
+   "Dense": 0.8552,
+   "RRF(k=60)": 0.7031
+  }
+ },
+ "avg_words": 9.25,
+ "bm25_sensitivity": {
+  "k1=1.5,b=0.75": {
+   "nDCG@10": 0.767,
+   "MAP@100": 0.7286,
+   "R@10": 0.8763
+  },
+  "k1=1.2,b=0.75": {
+   "nDCG@10": 0.7737,
+   "MAP@100": 0.7367,
+   "R@10": 0.8793
+  },
+  "k1=2.0,b=0.75": {
+   "nDCG@10": 0.7621,
+   "MAP@100": 0.7232,
+   "R@10": 0.8723
+  },
+  "k1=0.9,b=0.4": {
+   "nDCG@10": 0.7608,
+   "MAP@100": 0.7255,
+   "R@10": 0.862
+  },
+  "k1=1.5,b=0.5": {
+   "nDCG@10": 0.7671,
+   "MAP@100": 0.7313,
+   "R@10": 0.868
+  },
+  "k1=1.5,b=0.9": {
+   "nDCG@10": 0.7514,
+   "MAP@100": 0.71,
+   "R@10": 0.87
+  }
+ },
+ "examples": {
+  "bm25_wins": [
+   {
+    "query": "who wrote the music phantom of the opera",
+    "bm25_rank": 1,
+    "dense_rank": 2
+   },
+   {
+    "query": "what was the biggest tank in world war 2",
+    "bm25_rank": 2,
+    "dense_rank": 3
+   }
+  ],
+  "dense_wins": [
+   {
+    "query": "who died in the plane crash greys anatomy",
+    "bm25_rank": 6,
+    "dense_rank": 1
+   },
+   {
+    "query": "who wrote the theme song for the winter olympics",
+    "bm25_rank": 13,
+    "dense_rank": 1
+   }
+  ]
+ },
+ "seed": 42,
+ "n_queries": 500,
+ "n_passages": 30597,
+ "rel_per_query": 1.19,
+ "corpus_total": 2681468,
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "smoke_test": false,
+ "run_id": "baseline_colab_run",
+ "environment": {
+  "device": "cpu",
+  "cpu_model": "Google Colab free CPU runtime (exact model not recorded)",
+  "cpu_logical_cores": null,
+  "ram_gb": null,
+  "os": "Linux (Google Colab)",
+  "python": "not recorded",
+  "torch": "not recorded",
+  "sentence_transformers": "not recorded",
+  "rank_bm25": "not recorded",
+  "numpy": "not recorded",
+  "datasets": "not recorded",
+  "gpu_name": null,
+  "gpu_memory_gb": null
+ },
+ "timings": {
+  "subset_build_s": null,
+  "dense_encode_s": null,
+  "dense_passages_per_s": null,
+  "experiments_s": null,
+  "total_runtime_s": null,
+  "encode_batch_size": 128,
+  "bm25_build_s": 1.4
+ },
+ "created": "2026-11 (Google Colab run; kept as the baseline)",
+ "note": "Baseline: numbers printed by the earlier Colab run (same code). Re-run run_experiments.py on your own computer to replace it."
+}

@@ -1,0 +1,9 @@
+\begin{tabular}{lccc}\toprule
+A $\to$ B & mean difference & 95\% interval & B wins / A wins / ties\\\midrule
+BM25 $\to$ Dense & +0.155 & [0.125, 0.185] & 173 / 43 / 284\\
+BM25 $\to$ RRF ($k{=}60$) & +0.101 & [0.083, 0.119] & --\\
+Dense $\to$ RRF ($k{=}60$) & -0.054 & [-0.075, -0.032] & 55 / 100 / 345\\
+Dense $\to$ Score ($\alpha{=}0.8$)$^\dagger$ & +0.010 & [0.003, 0.018] & 44 / 21 / 435\\
+Dense $\to$ Score ($\alpha{=}0.7$)$^\dagger$ & +0.014 & [0.004, 0.025] & --\\
+Dense $\to$ held-out score fusion & +0.009 & [0.000, 0.018] & --\\
+\bottomrule\end{tabular}

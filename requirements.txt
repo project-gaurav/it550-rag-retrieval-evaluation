@@ -1,0 +1,7 @@
+numpy
+rank-bm25
+sentence-transformers
+torch
+datasets
+matplotlib
+pytest

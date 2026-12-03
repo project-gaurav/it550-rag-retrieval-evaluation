@@ -1,0 +1,11 @@
+\begin{tabular}{lr}\toprule
+Step & Time\\\midrule
+Build the subset (stream the 2.68M-passage corpus once) & 15.8 min\\
+Encode all passages with MiniLM & 66.4 s\\
+Encoding speed & 460 passages/s\\
+All experiments (BM25 runs, fusion, tests) & 2.0 min\\
+Whole run & 19.0 min\\
+BM25 search, mean per query (CPU) & 37.3 ms\\
+Dense search incl. query encoding, mean per query & 8.5 ms\\
+Hybrid RRF ($k{=}60$), BM25 + dense + merge & 45.7 ms\\
+\bottomrule\end{tabular}
