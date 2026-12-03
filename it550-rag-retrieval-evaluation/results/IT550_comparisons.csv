@@ -1,7 +1,0 @@
-comparison,mean_ndcg_diff,ci_low,ci_high,first_wins,second_wins,ties
-BM25->Dense,0.1546,0.1246,0.1851,43,173,284
-BM25->RRF60,0.1007,0.0834,0.1189,,,
-Dense->RRF60,-0.0539,-0.0755,-0.0323,100,55,345
-Dense->Score0.8,0.0102,0.0025,0.0182,21,44,435
-Dense->Score0.7,0.0144,0.0038,0.0253,,,
-Dense->heldout score (2-fold),0.0091,0.0002,0.0182,,,
