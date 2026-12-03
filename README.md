@@ -25,9 +25,6 @@ See [`results/SUMMARY.md`](results/SUMMARY.md) for the headline table and
 `results/<run>/results.json`, so they always match the run. The run behind the current files is named in the
 report (title page and Section 6).
 
-> The committed run `baseline_colab_run` holds the numbers printed by the earlier Google Colab (CPU) run of this same code.
-> Running `python run_experiments.py` on a local machine adds a new run folder and `make report` rebuilds the report from it.
-
 ## Run it
 
 ```bash
@@ -51,7 +48,7 @@ src/                   rag_utils.py (subset, metrics, fusion), ir_experiments.py
 tests/                 unit tests + an offline end-to-end test
 results/               one folder per run (results.json, results.csv, run_log.txt); LATEST; SUMMARY.md
 report/                report.tex, build_report_data.py (writes every number), generated/, IT550_RAG_report.pdf
-archive/               the earlier Colab notebook and CSVs (for provenance only)
+
 ```
 
 ## Honest limits
