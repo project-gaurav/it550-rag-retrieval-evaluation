@@ -42,7 +42,7 @@ make report                                  # tables, figures and PDF from the 
 The full run streams the 2.68M-passage BEIR NQ corpus once from Hugging Face (`mteb/nq`) to build the subset
 (seed 42: 500 test queries, their relevant passages and 30,000 random distractors).
 Only dense encoding can use a GPU; BM25 and fusion run on the CPU.
-You can also let Claude Code do it: open it in this folder and follow [`CLAUDE.md`](CLAUDE.md).
+[`CLAUDE.md`](CLAUDE.md).
 
 ## Layout
 
